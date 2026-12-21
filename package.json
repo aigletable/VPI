@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "description": "Poste de pilotage de la journée de classe — application bureau locale",
+  "author": "Poste CE2",
   "main": "dist-electron/main.cjs",
   "scripts": {
     "dev": "node scripts/dev.mjs",
@@ -12,7 +13,10 @@
     "start": "npm run build && node scripts/start.mjs",
     "typecheck": "tsc --noEmit",
     "seed:demo": "node scripts/seed-full-demo.mjs",
-    "build:update-zip": "npm run build:web && node scripts/build-ui-update.mjs"
+    "build:update-zip": "npm run build:web && node scripts/build-ui-update.mjs",
+    "dist:mac": "npm run build && electron-builder --mac dmg --universal",
+    "dist:win": "npm run build && electron-builder --win nsis --x64",
+    "dist:all": "npm run build && electron-builder --mac dmg --win nsis --x64"
   },
   "dependencies": {
     "@fontsource/andika": "^5.3.1",
@@ -30,9 +34,58 @@
     "@types/react-dom": "^19.1.2",
     "@vitejs/plugin-react": "^4.4.1",
     "electron": "^35.2.0",
+    "electron-builder": "^26.18.0",
     "esbuild": "^0.25.2",
     "tailwindcss": "^4.1.4",
     "typescript": "^5.8.3",
     "vite": "^6.3.2"
+  },
+  "build": {
+    "appId": "fr.postece2.vpi",
+    "productName": "Poste CE2",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "package.json"
+    ],
+    "mac": {
+      "category": "public.app-category.education",
+      "icon": "build/icon.icns",
+      "artifactName": "Poste-CE2-${version}-mac-${arch}.${ext}",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        }
+      ]
+    },
+    "win": {
+      "icon": "build/icon.png",
+      "signExecutable": false,
+      "artifactName": "Poste-CE2-Setup-${version}-win-${arch}.${ext}",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Poste CE2",
+      "language": "1036"
+    }
   }
 }

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2D5FC9"/>
+      <stop offset="100%" stop-color="#1D4191"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F6F2EA"/>
+    </linearGradient>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="18" stdDeviation="24" flood-color="#0E2150" flood-opacity="0.32"/>
+    </filter>
+  </defs>
+
+  <!-- Rounded macOS-style squircle background -->
+  <rect x="64" y="64" width="896" height="896" rx="200" ry="200" fill="url(#bg)"/>
+  <rect x="68" y="68" width="888" height="888" rx="196" ry="196" fill="none" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="8"/>
+
+  <!-- Notebook card -->
+  <g filter="url(#shadow)">
+    <rect x="208" y="180" width="608" height="664" rx="48" ry="48" fill="url(#paper)"/>
+  </g>
+
+  <!-- Spiral / binding strip top -->
+  <rect x="208" y="180" width="608" height="72" rx="48" ry="48" fill="#1F3E87"/>
+  <rect x="208" y="216" width="608" height="36" fill="#1F3E87"/>
+
+  <!-- Red margin line (French cahier Seyes style) -->
+  <line x1="320" y1="252" x2="320" y2="844" stroke="#E05A5A" stroke-width="8" stroke-opacity="0.72"/>
+
+  <!-- Horizontal ruled lines -->
+  <g stroke="#B8CBEB" stroke-width="5" stroke-opacity="0.75">
+    <line x1="208" y1="360" x2="816" y2="360"/>
+    <line x1="208" y1="452" x2="816" y2="452"/>
+    <line x1="208" y1="544" x2="816" y2="544"/>
+    <line x1="208" y1="636" x2="816" y2="636"/>
+    <line x1="208" y1="728" x2="816" y2="728"/>
+  </g>
+
+  <!-- Binding rings -->
+  <g fill="#F6F2EA">
+    <circle cx="316" cy="216" r="18"/>
+    <circle cx="448" cy="216" r="18"/>
+    <circle cx="576" cy="216" r="18"/>
+    <circle cx="708" cy="216" r="18"/>
+  </g>
+
+  <!-- Clean "CE2" badge text -->
+  <text x="562" y="542"
+        font-family="Helvetica Neue, Arial, sans-serif"
+        font-weight="800"
+        font-size="188"
+        letter-spacing="-6"
+        text-anchor="middle"
+        fill="#1E3A8A">CE2</text>
+
+  <!-- Subtle warm amber pencil / highlight underline -->
+  <rect x="378" y="582" width="368" height="26" rx="13" fill="#E59A23"/>
+
+  <!-- Four small House dots (calm classroom identity) -->
+  <g>
+    <circle cx="458" cy="728" r="24" fill="#DC4C4C"/>
+    <circle cx="528" cy="728" r="24" fill="#2563EB"/>
+    <circle cx="598" cy="728" r="24" fill="#16A34A"/>
+    <circle cx="668" cy="728" r="24" fill="#EAB308"/>
+  </g>
+</svg>

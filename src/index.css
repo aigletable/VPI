@@ -1,0 +1,185 @@
+@import "tailwindcss";
+
+:root {
+  /* Surfaces papier chaud */
+  --bg-canvas: #F6F4EF;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #EFECE5;
+  --bg-rail: #FBF9F5;
+
+  /* Encres */
+  --ink-primary: #1A2230;
+  --ink-secondary: #535E70;
+  --ink-muted: #7C8799;
+
+  /* Bordures */
+  --border-subtle: #E6E1D8;
+  --border-strong: #D1C9BC;
+
+  /* Accent primaire unique (Encre Cobalt) */
+  --accent: #2451B2;
+  --accent-hover: #1D4294;
+  --accent-soft: #EDF2FC;
+  --accent-border: #C5D6F7;
+
+  /* Sémantique métier */
+  --ok: #1D7A52;
+  --ok-soft: #EAF6F0;
+  --warn: #B86B11;
+  --warn-soft: #FDF4E6;
+  --danger: #C23B3B;
+  --danger-soft: #FDEEEE;
+
+  /* Rayons & élévations */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --shadow-card: 0 1px 2px rgba(26, 34, 48, 0.05), 0 4px 12px rgba(26, 34, 48, 0.03);
+  --shadow-float: 0 10px 28px rgba(26, 34, 48, 0.12), 0 2px 6px rgba(26, 34, 48, 0.06);
+
+  /* Tactile VPI */
+  --tap-min: 40px;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Barres de défilement discrètes tons pierre chaude */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(120, 113, 102, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(83, 94, 112, 0.62);
+}
+
+/* Polices scolaires locales (hors-ligne) */
+.font-classroom-cursive {
+  font-family: 'Playwrite FR Moderne', cursive;
+}
+
+.font-classroom-script {
+  font-family: 'Andika', system-ui, sans-serif;
+}
+
+.font-classroom-uppercase {
+  font-family: 'Andika', system-ui, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Motifs de cahier vectoriels haute netteté synchronisés au défilement */
+.paper-seyes {
+  --u: var(--seyes-unit, 64px);
+  background-color: #fffef9;
+  background-attachment: local;
+  background-image:
+    linear-gradient(to right, transparent 0, transparent 79px, #ef4444 79px, #ef4444 81px, transparent 81px),
+    linear-gradient(to bottom, #7c3aed66 1.5px, transparent 1.5px),
+    linear-gradient(to bottom, #93c5fd77 1px, transparent 1px),
+    linear-gradient(to right, #93c5fd66 1px, transparent 1px);
+  background-size: 100% 100%, 100% var(--u), 100% calc(var(--u) / 4), var(--u) 100%;
+  background-position: 0 0, 0 0, 0 0, 81px 0;
+}
+
+.paper-grid {
+  --u: var(--seyes-unit, 64px);
+  background-color: #fffef9;
+  background-attachment: local;
+  background-image:
+    linear-gradient(to right, transparent 0, transparent 79px, #ef4444 79px, #ef4444 81px, transparent 81px),
+    linear-gradient(to bottom, #94a3b855 1px, transparent 1px),
+    linear-gradient(to right, #94a3b855 1px, transparent 1px);
+  background-size: 100% 100%, calc(var(--u) * 0.5) calc(var(--u) * 0.5), calc(var(--u) * 0.5) calc(var(--u) * 0.5);
+  background-position: 0 0, 0 0, 81px 0;
+}
+
+.paper-lined {
+  --u: var(--seyes-unit, 64px);
+  background-color: #fffef9;
+  background-attachment: local;
+  background-image:
+    linear-gradient(to right, transparent 0, transparent 79px, #ef4444 79px, #ef4444 81px, transparent 81px),
+    linear-gradient(to bottom, #64748b55 1.5px, transparent 1.5px);
+  background-size: 100% 100%, 100% var(--u);
+  background-position: 0 0, 0 0;
+}
+
+.paper-blank {
+  background-color: #ffffff;
+}
+
+.paper-chalkboard {
+  background-color: #164e3f;
+  background-image: radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.05), transparent 60%);
+}
+
+#student-pdf-print-sheet {
+  display: none;
+}
+
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  html,
+  body,
+  #root {
+    height: auto !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+  }
+
+  body.printing-student-sheet #root {
+    display: none !important;
+  }
+
+  body.printing-student-sheet #student-pdf-print-sheet {
+    display: block !important;
+    background: #ffffff !important;
+  }
+}

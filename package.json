@@ -1,0 +1,38 @@
+{
+  "name": "poste-de-pilotage-classe",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Poste de pilotage de la journée de classe — application bureau locale",
+  "main": "dist-electron/main.cjs",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build:electron": "node scripts/build-electron.mjs",
+    "build:web": "vite build",
+    "build": "npm run build:web && npm run build:electron",
+    "start": "npm run build && node scripts/start.mjs",
+    "typecheck": "tsc --noEmit",
+    "seed:demo": "node scripts/seed-full-demo.mjs",
+    "build:update-zip": "npm run build:web && node scripts/build-ui-update.mjs"
+  },
+  "dependencies": {
+    "@fontsource/andika": "^5.3.1",
+    "@fontsource/playwrite-fr-moderne": "^5.3.1",
+    "jszip": "^3.10.2",
+    "lucide-react": "^0.511.0",
+    "pdfjs-dist": "^6.5.438",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.4",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@vitejs/plugin-react": "^4.4.1",
+    "electron": "^35.2.0",
+    "esbuild": "^0.25.2",
+    "tailwindcss": "^4.1.4",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.2"
+  }
+}

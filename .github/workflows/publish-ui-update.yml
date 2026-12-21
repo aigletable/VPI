@@ -1,0 +1,47 @@
+name: Publier la mise à jour UI (1-clic)
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish-ui-bundle:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Installer Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Installer les dépendances
+        run: npm ci
+
+      - name: Compiler l'interface web
+        run: npm run build:web
+
+      - name: Générer ui-bundle.zip et manifest.json
+        run: node scripts/build-ui-update.mjs
+
+      - name: Publier la release ui-latest
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="ui-latest"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" updates/ui-bundle.zip updates/manifest.json --clobber
+            gh release edit "$TAG" --title "Dernière mise à jour automatique" --notes "Pack léger généré automatiquement depuis $(git rev-parse --short HEAD)."
+          else
+            gh release create "$TAG" updates/ui-bundle.zip updates/manifest.json \
+              --title "Dernière mise à jour automatique" \
+              --notes "Pack léger généré automatiquement depuis $(git rev-parse --short HEAD)." \
+              --latest
+          fi
